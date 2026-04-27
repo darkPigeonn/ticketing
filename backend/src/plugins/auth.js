@@ -1,0 +1,9 @@
+export async function ensureAdmin(request, reply) {
+  try {
+    await request.jwtVerify();
+  } catch {
+    return reply.code(401).send({
+      message: "Unauthorized"
+    });
+  }
+}
